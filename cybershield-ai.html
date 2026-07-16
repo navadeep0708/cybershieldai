@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberShield AI | Bank of Maharashtra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --mb-blue:#005BAC;
+  --mb-blue-deep:#003D75;
+  --mb-blue-light:#3D8BD9;
+  --mb-gold:#FDB913;
+  --mb-gold-deep:#E0A000;
+  --navy:#04142B;
+  --navy-2:#081E3D;
+  --ink:#0B1A2E;
+  --ink-soft:#4A5C74;
+  --line:rgba(11,26,46,0.08);
+  --paper:#F5F8FC;
+  --white:#FFFFFF;
+  --safe:#1CA94C;
+  --review:#F0B90B;
+  --high:#F5820A;
+  --block:#E63946;
+  --glass-bg:rgba(255,255,255,0.62);
+  --glass-brd:rgba(255,255,255,0.55);
+  --shadow-1:0 1px 2px rgba(11,26,46,0.06), 0 8px 24px -8px rgba(11,26,46,0.12);
+  --shadow-2:0 4px 12px rgba(11,26,46,0.08), 0 20px 48px -16px rgba(0,91,172,0.22);
+  --radius:18px;
+  --font-display:'Poppins',sans-serif;
+  --font-body:'Inter',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+}
+html.dark{
+  --paper:#040D1C;
+  --white:#0A1830;
+  --ink:#EAF1FB;
+  --ink-soft:#8CA3C4;
+  --line:rgba(255,255,255,0.08);
+  --glass-bg:rgba(10,24,48,0.6);
+  --glass-brd:rgba(255,255,255,0.08);
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{
+  font-family:var(--font-body);
+  background:var(--paper);
+  color:var(--ink);
+  overflow-x:hidden;
+  transition:background .3s ease, color .3s ease;
+}
+h1,h2,h3,h4,.display{font-family:var(--font-display);}
+::-webkit-scrollbar{width:8px; height:8px;}
+::-webkit-scrollbar-thumb{background:var(--mb-blue-light); border-radius:8px;}
+::-webkit-scrollbar-track{background:transparent;}
+a{color:inherit; text-decoration:none;}
+button{font-family:inherit; cursor:pointer;}
+.hidden{display:none !important;}
+
+/* ============ LOGIN ============ */
+#login-screen{
+  position:fixed; inset:0; z-index:200;
+  display:flex; align-items:center; justify-content:center;
+  background:
+    radial-gradient(1200px 600px at 15% 10%, rgba(0,91,172,0.55), transparent 60%),
+    radial-gradient(1000px 700px at 90% 90%, rgba(253,185,19,0.18), transparent 55%),
+    linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 55%, #062143 100%);
+  overflow:hidden;
+}
+#login-screen canvas{position:absolute; inset:0; opacity:.55;}
+.login-shield{
+  position:absolute; right:6%; top:50%; transform:translateY(-50%);
+  width:420px; height:420px; opacity:.15; pointer-events:none;
+}
+.login-card{
+  position:relative; z-index:2;
+  width:420px; max-width:92vw;
+  background:rgba(8,20,44,0.55);
+  border:1px solid rgba(255,255,255,0.12);
+  backdrop-filter:blur(22px);
+  border-radius:24px;
+  padding:40px 36px 32px;
+  box-shadow:0 30px 80px -20px rgba(0,0,0,0.6);
+  animation:riseIn .7s cubic-bezier(.2,.8,.2,1);
+}
+@keyframes riseIn{from{opacity:0; transform:translateY(24px);} to{opacity:1; transform:translateY(0);}}
+.login-logo{display:flex; align-items:center; gap:12px; margin-bottom:6px;}
+.login-logo .mark{
+  width:44px; height:44px; border-radius:12px;
+  background:linear-gradient(135deg, var(--mb-blue), var(--mb-blue-light));
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 0 0 6px rgba(0,91,172,0.15);
+}
+.login-logo h1{color:#fff; font-size:20px; font-weight:700; letter-spacing:.2px;}
+.login-logo span{display:block; font-size:10.5px; color:var(--mb-gold); font-weight:600; letter-spacing:1.6px; margin-top:2px;}
+.login-sub{color:#9FB3D1; font-size:13px; margin:18px 0 26px; line-height:1.5;}
+.field{margin-bottom:16px;}
+.field label{display:block; font-size:11.5px; color:#B8C8E0; margin-bottom:7px; font-weight:600; letter-spacing:.4px; text-transform:uppercase;}
+.field input, .field select{
+  width:100%; padding:12px 14px; border-radius:10px;
+  background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14);
+  color:#fff; font-size:14px; outline:none; transition:.2s;
+}
+.field input::placeholder{color:#6E84A8;}
+.field input:focus, .field select:focus{border-color:var(--mb-gold); background:rgba(255,255,255,0.1); box-shadow:0 0 0 3px rgba(253,185,19,0.15);}
+.role-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:8px;}
+.role-opt{
+  padding:9px 4px; text-align:center; border-radius:9px; font-size:11px; font-weight:600;
+  border:1px solid rgba(255,255,255,0.14); color:#B8C8E0; background:rgba(255,255,255,0.04);
+}
+.role-opt.active{border-color:var(--mb-gold); color:var(--mb-gold); background:rgba(253,185,19,0.1);}
+.login-row{display:flex; align-items:center; justify-content:space-between; font-size:12.5px; color:#9FB3D1; margin:14px 0 20px;}
+.login-row label{display:flex; align-items:center; gap:6px; cursor:pointer;}
+.btn-primary{
+  width:100%; padding:13px; border:none; border-radius:11px;
+  background:linear-gradient(135deg, var(--mb-gold), var(--mb-gold-deep));
+  color:#1A1200; font-weight:700; font-size:14px; letter-spacing:.3px;
+  box-shadow:0 10px 24px -8px rgba(253,185,19,0.5);
+  transition:transform .15s ease;
+}
+.btn-primary:hover{transform:translateY(-1px);}
+.login-foot{margin-top:22px; text-align:center; font-size:11px; color:#6E84A8; letter-spacing:.3px;}
+
+/* ============ APP SHELL ============ */
+#app{display:none; min-height:100vh;}
+#app.show{display:flex;}
+.sidebar{
+  width:252px; flex-shrink:0; background:linear-gradient(180deg, var(--navy), var(--navy-2));
+  color:#B8C8E0; display:flex; flex-direction:column; position:sticky; top:0; height:100vh; z-index:40;
+}
+.sidebar .brand{display:flex; align-items:center; gap:11px; padding:20px 18px 16px;}
+.sidebar .brand .mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--mb-blue),var(--mb-blue-light));display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.sidebar .brand b{color:#fff; font-family:var(--font-display); font-size:15px; display:block;}
+.sidebar .brand small{color:var(--mb-gold); font-size:9px; letter-spacing:1.4px; font-weight:700;}
+.nav-scroll{flex:1; overflow-y:auto; padding:6px 10px 16px;}
+.nav-item{
+  display:flex; align-items:center; gap:11px; padding:10px 12px; border-radius:10px; font-size:13px;
+  font-weight:500; color:#9FB3D1; margin-bottom:2px; transition:.15s; border-left:3px solid transparent;
+}
+.nav-item svg{width:17px;height:17px; flex-shrink:0; opacity:.85;}
+.nav-item:hover{background:rgba(255,255,255,0.06); color:#fff;}
+.nav-item.active{background:rgba(0,91,172,0.35); color:#fff; border-left-color:var(--mb-gold);}
+.nav-label{font-size:10px; text-transform:uppercase; letter-spacing:1.2px; color:#4A6087; font-weight:700; padding:16px 12px 6px;}
+.sidebar-foot{padding:14px 16px; border-top:1px solid rgba(255,255,255,0.08); font-size:10.5px; color:#4A6087;}
+
+.main{flex:1; min-width:0; display:flex; flex-direction:column;}
+.topbar{
+  height:64px; flex-shrink:0; display:flex; align-items:center; gap:16px; padding:0 24px;
+  background:var(--white); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:30;
+}
+.search-box{
+  flex:1; max-width:380px; display:flex; align-items:center; gap:8px; background:var(--paper);
+  border:1px solid var(--line); border-radius:10px; padding:9px 12px; color:var(--ink-soft); font-size:13px;
+}
+.search-box input{border:none; outline:none; background:transparent; width:100%; font-size:13px; color:var(--ink);}
+.top-actions{display:flex; align-items:center; gap:14px; margin-left:auto;}
+.icon-btn{
+  width:38px;height:38px;border-radius:10px; display:flex; align-items:center; justify-content:center;
+  background:var(--paper); border:1px solid var(--line); color:var(--ink-soft); position:relative; transition:.15s;
+}
+.icon-btn:hover{color:var(--mb-blue); border-color:var(--mb-blue-light);}
+.icon-btn svg{width:17px;height:17px;}
+.badge-dot{position:absolute; top:6px; right:6px; width:7px;height:7px; border-radius:50%; background:var(--block); border:2px solid var(--white);}
+.profile-chip{display:flex; align-items:center; gap:9px; padding:6px 10px 6px 6px; border-radius:11px; background:var(--paper); border:1px solid var(--line);}
+.avatar{width:28px;height:28px;border-radius:8px; background:linear-gradient(135deg,var(--mb-blue),var(--mb-gold)); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:12px;}
+.profile-chip .who{font-size:12px; line-height:1.2;}
+.profile-chip .who b{display:block; font-size:12.5px;}
+.profile-chip .who span{color:var(--ink-soft); font-size:10.5px;}
+
+.page{padding:24px 26px 60px; display:none;}
+.page.active{display:block; animation:fadeUp .45s ease;}
+@keyframes fadeUp{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);}}
+.page-head{display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:20px; flex-wrap:wrap; gap:12px;}
+.page-head h2{font-size:21px; font-weight:700;}
+.page-head p{color:var(--ink-soft); font-size:12.5px; margin-top:4px;}
+.eyebrow{font-size:10.5px; font-weight:700; letter-spacing:1.6px; color:var(--mb-blue); text-transform:uppercase; margin-bottom:4px;}
+
+/* ============ GLASS CARDS ============ */
+.card{
+  background:var(--glass-bg); backdrop-filter:blur(16px); border:1px solid var(--glass-brd);
+  border-radius:var(--radius); box-shadow:var(--shadow-1); padding:18px;
+}
+.card-flat{background:var(--white); border:1px solid var(--line); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow-1);}
+
+.kpi-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:20px;}
+.kpi{position:relative; overflow:hidden; padding:17px 18px; opacity:0; animation:popIn .5s ease forwards;}
+.kpi::after{content:''; position:absolute; right:-30px; top:-30px; width:90px; height:90px; border-radius:50%; background:radial-gradient(circle, rgba(0,91,172,0.12), transparent 70%);}
+@keyframes popIn{from{opacity:0; transform:translateY(12px) scale(.97);} to{opacity:1; transform:translateY(0) scale(1);}}
+.kpi .icon-wrap{width:34px;height:34px; border-radius:9px; display:flex; align-items:center; justify-content:center; margin-bottom:10px;}
+.kpi .icon-wrap svg{width:17px;height:17px;}
+.kpi .val{font-family:var(--font-display); font-size:23px; font-weight:700; line-height:1.1;}
+.kpi .lbl{font-size:11.5px; color:var(--ink-soft); margin-top:3px; font-weight:500;}
+.kpi .delta{font-size:10.5px; font-weight:700; margin-top:8px; display:inline-flex; align-items:center; gap:3px; padding:2px 7px; border-radius:20px;}
+.delta.up{color:var(--safe); background:rgba(28,169,76,0.1);}
+.delta.down{color:var(--block); background:rgba(230,57,70,0.1);}
+
+.grid-2{display:grid; grid-template-columns:1.4fr 1fr; gap:16px;}
+.grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+.grid-4{display:grid; grid-template-columns:repeat(4,1fr); gap:16px;}
+.card h3{font-size:14.5px; font-weight:700; margin-bottom:2px;}
+.card .card-sub{font-size:11.5px; color:var(--ink-soft); margin-bottom:14px;}
+
+/* risk pill */
+.risk-pill{display:inline-flex; align-items:center; gap:5px; font-size:10.5px; font-weight:700; padding:4px 9px; border-radius:20px;}
+.risk-safe{color:var(--safe); background:rgba(28,169,76,0.12);}
+.risk-review{color:#8a6b00; background:rgba(240,185,11,0.16);}
+.risk-high{color:var(--high); background:rgba(245,130,10,0.14);}
+.risk-block{color:var(--block); background:rgba(230,57,70,0.13);}
+.dot{width:7px;height:7px;border-radius:50%; display:inline-block;}
+.dot.risk-safe-bg{background:var(--safe);} .dot.risk-review-bg{background:var(--review);}
+.dot.risk-high-bg{background:var(--high);} .dot.risk-block-bg{background:var(--block);}
+
+/* table */
+table{width:100%; border-collapse:collapse; font-size:12.5px;}
+thead th{text-align:left; font-size:10.5px; text-transform:uppercase; letter-spacing:.6px; color:var(--ink-soft); font-weight:700; padding:9px 10px; border-bottom:1px solid var(--line);}
+tbody td{padding:10px 10px; border-bottom:1px solid var(--line); color:var(--ink);}
+tbody tr{transition:background .12s;}
+tbody tr:hover{background:rgba(0,91,172,0.05); cursor:pointer;}
+.mono{font-family:var(--font-mono); font-size:11.5px;}
+
+.btn{padding:7px 13px; border-radius:9px; font-size:12px; font-weight:600; border:1px solid var(--line); background:var(--white); color:var(--ink); transition:.15s;}
+.btn:hover{border-color:var(--mb-blue); color:var(--mb-blue);}
+.btn-blue{background:linear-gradient(135deg,var(--mb-blue),var(--mb-blue-deep)); color:#fff; border:none;}
+.btn-blue:hover{filter:brightness(1.08); color:#fff;}
+.btn-gold{background:linear-gradient(135deg,var(--mb-gold),var(--mb-gold-deep)); color:#1A1200; border:none;}
+.btn-red{background:rgba(230,57,70,0.1); color:var(--block); border:1px solid rgba(230,57,70,0.3);}
+.btn-sm{padding:5px 10px; font-size:11px;}
+.toolbar{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:14px;}
+.pill-toggle{display:flex; background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:3px; gap:2px;}
+.pill-toggle button{padding:6px 12px; border-radius:8px; font-size:11.5px; font-weight:600; border:none; background:transparent; color:var(--ink-soft);}
+.pill-toggle button.active{background:var(--mb-blue); color:#fff;}
+input.search-sm{padding:8px 12px; border-radius:9px; border:1px solid var(--line); font-size:12.5px; background:var(--white); outline:none; min-width:220px;}
+
+.tag{display:inline-block; font-size:10px; font-weight:700; padding:3px 8px; border-radius:6px; background:rgba(0,91,172,0.1); color:var(--mb-blue);}
+
+/* modal */
+.modal-backdrop{position:fixed; inset:0; background:rgba(4,14,28,0.55); backdrop-filter:blur(3px); z-index:100; display:none; align-items:center; justify-content:center; padding:20px;}
+.modal-backdrop.show{display:flex;}
+.modal{width:640px; max-width:100%; max-height:88vh; overflow-y:auto; background:var(--white); border-radius:20px; box-shadow:0 40px 90px -20px rgba(0,0,0,0.4); animation:riseIn .35s ease;}
+.modal-head{display:flex; align-items:center; justify-content:space-between; padding:20px 24px; border-bottom:1px solid var(--line); position:sticky; top:0; background:var(--white); z-index:2;}
+.modal-body{padding:20px 24px;}
+.close-x{width:30px;height:30px;border-radius:8px; display:flex; align-items:center; justify-content:center; background:var(--paper); border:1px solid var(--line);}
+.detail-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:18px;}
+.detail-item{background:var(--paper); border-radius:10px; padding:10px 12px;}
+.detail-item .k{font-size:10px; text-transform:uppercase; color:var(--ink-soft); letter-spacing:.5px; font-weight:700; margin-bottom:3px;}
+.detail-item .v{font-size:13px; font-weight:600;}
+.reason-row{display:flex; align-items:center; gap:10px; margin-bottom:9px;}
+.reason-row .rname{flex:1; font-size:12.5px; font-weight:500;}
+.reason-bar{width:110px; height:6px; border-radius:6px; background:var(--line); overflow:hidden;}
+.reason-bar > div{height:100%; background:linear-gradient(90deg,var(--mb-gold),var(--block));}
+.reason-pct{width:38px; text-align:right; font-size:11.5px; font-weight:700; font-family:var(--font-mono);}
+
+/* AI Engine visual */
+.engine-wrap{display:flex; flex-direction:column; align-items:center; padding:30px 10px 10px;}
+.engine-inputs{display:grid; grid-template-columns:repeat(5,1fr); gap:14px; width:100%; max-width:920px;}
+.engine-node{
+  background:var(--white); border:1px solid var(--line); border-radius:14px; padding:14px 10px; text-align:center;
+  box-shadow:var(--shadow-1); position:relative;
+}
+.engine-node .n-ic{width:34px;height:34px; margin:0 auto 8px; border-radius:9px; background:rgba(0,91,172,0.1); display:flex; align-items:center; justify-content:center;}
+.engine-node .n-ic svg{width:17px;height:17px; color:var(--mb-blue);}
+.engine-node b{font-size:11.5px; display:block;}
+.flow-line{width:2px; height:34px; background:linear-gradient(180deg, var(--mb-blue-light), var(--mb-gold)); position:relative; margin:6px auto;}
+.flow-line::after{content:''; position:absolute; left:50%; top:0; width:6px; height:6px; margin-left:-3px; border-radius:50%; background:var(--mb-gold); animation:flowDown 1.8s linear infinite;}
+@keyframes flowDown{0%{top:0; opacity:0;} 15%{opacity:1;} 100%{top:100%; opacity:0;}}
+.core-ring{
+  width:150px; height:150px; border-radius:50%; position:relative; display:flex; align-items:center; justify-content:center;
+  background:conic-gradient(from 0deg, var(--mb-blue), var(--mb-gold), var(--mb-blue-light), var(--mb-blue));
+  animation:spin 6s linear infinite; box-shadow:0 0 50px -6px rgba(0,91,172,0.5);
+}
+@keyframes spin{to{transform:rotate(360deg);}}
+.core-inner{width:118px; height:118px; border-radius:50%; background:var(--white); display:flex; flex-direction:column; align-items:center; justify-content:center; animation:spin 6s linear infinite reverse;}
+.core-inner b{font-size:12px; font-family:var(--font-display);}
+.core-inner span{font-size:9px; color:var(--ink-soft); font-weight:700; letter-spacing:.6px;}
+.output-row{display:flex; gap:14px; margin-top:22px; flex-wrap:wrap; justify-content:center;}
+.output-chip{padding:12px 20px; border-radius:14px; text-align:center; min-width:150px;}
+
+/* AI model cards */
+.model-card{padding:18px;}
+.model-card .m-head{display:flex; align-items:center; gap:12px; margin-bottom:10px;}
+.model-card .m-ic{width:40px;height:40px;border-radius:11px; background:linear-gradient(135deg,var(--mb-blue),var(--mb-blue-light)); display:flex; align-items:center; justify-content:center; color:#fff;}
+.model-card .m-ic svg{width:19px;height:19px;}
+.model-card p{font-size:12.5px; color:var(--ink-soft); line-height:1.55;}
+.model-card .m-metrics{display:flex; gap:14px; margin-top:12px; padding-top:12px; border-top:1px solid var(--line);}
+.model-card .m-metrics div{font-size:11px; color:var(--ink-soft);}
+.model-card .m-metrics b{display:block; font-size:14px; color:var(--ink); font-family:var(--font-display);}
+
+/* alert card */
+.alert-card{display:flex; gap:14px; padding:16px 18px; align-items:flex-start;}
+.alert-severity{width:4px; align-self:stretch; border-radius:4px;}
+.sev-critical{background:var(--block);} .sev-high{background:var(--high);} .sev-medium{background:var(--review);} .sev-low{background:var(--safe);}
+.alert-actions{display:flex; gap:6px; flex-wrap:wrap; margin-top:10px;}
+
+/* timeline */
+.tl{position:relative; padding-left:24px;}
+.tl::before{content:''; position:absolute; left:6px; top:4px; bottom:4px; width:2px; background:var(--line);}
+.tl-item{position:relative; padding-bottom:18px;}
+.tl-item::before{content:''; position:absolute; left:-24px; top:3px; width:10px; height:10px; border-radius:50%; border:2px solid var(--white); box-shadow:0 0 0 2px var(--mb-blue);}
+.tl-item b{font-size:12.5px; display:block;}
+.tl-item span{font-size:11px; color:var(--ink-soft);}
+
+/* deployment */
+.svc-card{display:flex; align-items:center; gap:12px; padding:15px 16px;}
+.svc-ic{width:38px;height:38px;border-radius:10px; background:var(--paper); display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+.svc-ic svg{width:18px;height:18px; color:var(--mb-blue);}
+.status-dot{width:8px;height:8px;border-radius:50%; background:var(--safe); box-shadow:0 0 0 3px rgba(28,169,76,0.2); animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;} 50%{opacity:.4;}}
+
+/* architecture */
+.arch-flow{display:flex; flex-direction:column; align-items:center; gap:0; max-width:420px; margin:0 auto;}
+.arch-step{width:100%; padding:12px 16px; border-radius:12px; text-align:center; font-size:12.5px; font-weight:600; border:1px solid var(--line); background:var(--white); box-shadow:var(--shadow-1);}
+.arch-arrow{color:var(--ink-soft); font-size:14px; padding:4px 0;}
+
+/* progress bar */
+.pbar{height:7px; border-radius:6px; background:var(--line); overflow:hidden;}
+.pbar > div{height:100%; border-radius:6px;}
+
+/* responsive */
+@media (max-width:1100px){
+  .kpi-grid{grid-template-columns:repeat(2,1fr);}
+  .grid-2, .grid-3, .grid-4{grid-template-columns:1fr;}
+  .engine-inputs{grid-template-columns:repeat(2,1fr);}
+}
+@media (max-width:760px){
+  .sidebar{position:fixed; left:-260px; transition:.25s; box-shadow:20px 0 40px rgba(0,0,0,0.2);}
+  .sidebar.open{left:0;}
+  .kpi-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= LOGIN ================= -->
+<div id="login-screen">
+  <canvas id="netCanvas"></canvas>
+  <svg class="login-shield" viewBox="0 0 200 200" fill="none">
+    <path d="M100 10 L180 40 V95 C180 150 145 180 100 195 C55 180 20 150 20 95 V40 Z" stroke="#FDB913" stroke-width="2"/>
+    <path d="M70 100 L90 120 L135 75" stroke="#FDB913" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="mark">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2 L21 6 V12 C21 17 17 20.5 12 22 C7 20.5 3 17 3 12 V6 Z" stroke="#fff" stroke-width="1.8"/><path d="M8.5 12 L11 14.5 L16 9" stroke="#FDB913" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div>
+        <h1>CyberShield AI</h1>
+        <span>BANK OF MAHARASHTRA · SOC PLATFORM</span>
+      </div>
+    </div>
+    <p class="login-sub">AI-driven correlation of cybersecurity telemetry &amp; transactional behaviour for real-time fraud prevention.</p>
+    <div class="field">
+      <label>Employee ID</label>
+      <input type="text" placeholder="e.g. BOM-SEC-4471" id="empId" value="BOM-SEC-4471">
+    </div>
+    <div class="field">
+      <label>Password</label>
+      <input type="password" placeholder="••••••••••" value="••••••••••">
+    </div>
+    <div class="field">
+      <label>Role</label>
+      <div class="role-grid" id="roleGrid">
+        <div class="role-opt active" data-role="Administrator">Admin</div>
+        <div class="role-opt" data-role="Security Analyst">Security</div>
+        <div class="role-opt" data-role="Fraud Analyst">Fraud</div>
+      </div>
+    </div>
+    <div class="login-row">
+      <label><input type="checkbox" checked style="accent-color:#FDB913;"> Remember me</label>
+      <a href="#">Forgot password?</a>
+    </div>
+    <button class="btn-primary" onclick="doLogin()">Secure Sign In →</button>
+    <div class="login-foot">256-bit TLS · SOC2 Type II · RBI Compliant Infrastructure</div>
+  </div>
+</div>
+
+<!-- ================= APP ================= -->
+<div id="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2 L21 6 V12 C21 17 17 20.5 12 22 C7 20.5 3 17 3 12 V6 Z" stroke="#fff" stroke-width="1.8"/><path d="M8.5 12 L11 14.5 L16 9" stroke="#FDB913" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div><b>CyberShield AI</b><small>BANK OF MAHARASHTRA</small></div>
+    </div>
+    <div class="nav-scroll" id="navScroll"></div>
+    <div class="sidebar-foot">v2.4.0 · AI Core: online</div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <button class="icon-btn" style="display:none" id="hamburger">☰</button>
+      <div class="search-box">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+        <input type="text" placeholder="Search customer ID, account, IP, device...">
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" title="Notifications">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>
+          <span class="badge-dot"></span>
+        </button>
+        <button class="icon-btn" id="darkToggle" title="Toggle dark mode">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1111.2 3 7 7 0 0021 12.8z"/></svg>
+        </button>
+        <div class="profile-chip">
+          <div class="avatar">RK</div>
+          <div class="who"><b id="topRole">Administrator</b><span id="topId">BOM-SEC-4471</span></div>
+        </div>
+        <button class="icon-btn" title="Logout" onclick="location.reload()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="pages"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="txModal">
+  <div class="modal">
+    <div class="modal-head"><h3 style="font-size:16px;">Transaction Investigation</h3><div class="close-x" onclick="closeModal()">✕</div></div>
+    <div class="modal-body" id="txModalBody"></div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   ICONS
+=============================================================*/
+const ICONS = {
+  dashboard:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>',
+  live:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg>',
+  tx:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>',
+  telemetry:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>',
+  engine:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.65 1.65 0 004.6 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.6a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>',
+  alert:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>',
+  device:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>',
+  threat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M4.9 4.9l14.2 14.2"/></svg>',
+  reports:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M9 13v5M12 10v8M15 15v3"/></svg>',
+  users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>',
+  settings:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.65 1.65 0 004.6 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.6a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>',
+  audit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>',
+  deploy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>',
+  arch:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>',
+  model:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18.7 8l-5.4 5.4-3-3L4 16.6"/></svg>',
+  investigate:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>',
+  cpu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg>',
+  network:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v6M12 13L6 18M12 13l6 5"/></svg>',
+  key:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 11-7.778 7.778 5.5 5.5 0 017.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>',
+  eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>',
+  lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>',
+  bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/></svg>',
+  db:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>',
+  cloud:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 10h-1.26A8 8 0 109 20h9a5 5 0 000-10z"/></svg>',
+  docker:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="10" width="18" height="8" rx="1"/><path d="M7 10V6M11 10V6M15 10V6"/></svg>',
+  fastapi:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M13 7l-5 6h4l-1 4 5-6h-4z"/></svg>',
+};
+function ic(n){return ICONS[n]||ICONS.dashboard;}
+
+/* ============================================================
+   NAV CONFIG
+=============================================================*/
+const NAV = [
+  {sec:'Overview', items:[
+    ['dashboard','Dashboard','dashboard'],
+    ['live','Live Monitoring','live'],
+    ['tx','Transaction Analysis','txanalysis'],
+  ]},
+  {sec:'AI & Security', items:[
+    ['telemetry','Cybersecurity Telemetry','telemetry'],
+    ['engine','AI Correlation Engine','engine'],
+    ['alert','Fraud Alerts','alerts'],
+    ['investigate','Fraud Investigation','investigation'],
+    ['device','Device Monitoring','devices'],
+    ['threat','Threat Intelligence','threat'],
+  ]},
+  {sec:'Operations', items:[
+    ['reports','Reports','reports'],
+    ['model','Model Monitoring','modelmon'],
+    ['users','User Management','users'],
+    ['settings','Settings','settings'],
+    ['audit','Audit Logs','audit'],
+    ['deploy','Deployment Status','deployment'],
+    ['arch','System Architecture','architecture'],
+  ]},
+];
+
+let sidebarHtml = '';
+NAV.forEach(group=>{
+  sidebarHtml += `<div class="nav-label">${group.sec}</div>`;
+  group.items.forEach(([icon,label,page],i)=>{
+    sidebarHtml += `<div class="nav-item ${page==='dashboard'?'active':''}" data-page="${page}" onclick="goPage('${page}')">${ic(icon)}<span>${label}</span></div>`;
+  });
+});
+document.getElementById('navScroll').innerHTML = sidebarHtml;
+
+/* ============================================================
+   DATA GENERATION
+=============================================================*/
+const CITIES = ['Mumbai','Pune','Nagpur','Nashik','Aurangabad','Delhi','Bengaluru','Chennai','Hyderabad','Kolkata','Jaipur','Ahmedabad','Lucknow','Indore','Bhopal','Surat','Kochi','Chandigarh','Singapore','Dubai','London','Lagos'];
+const MERCHANTS = ['Amazon Retail','Flipkart Internet','Swiggy','Zomato Ltd','BigBasket','IRCTC','Reliance Digital','Croma Retail','Myntra Designs','PVR Cinemas','Uber India','Ola Cabs','Airtel Payments','Jio Recharge','Apollo Pharmacy','Tanishq Jewellers','MakeMyTrip','BookMyShow','DMart Retail','Unknown Crypto Exchange','Offshore Gaming Ltd','QuickCash Wallet'];
+const DEVICES = ['iPhone 15 Pro','Samsung Galaxy S24','OnePlus 12','Windows 11 Desktop','MacBook Pro M3','Redmi Note 13','iPad Air','Chrome on Linux','Android WebView','Unknown Rooted Device'];
+const BROWSERS = ['Chrome 126','Safari 17','Edge 125','Firefox 127','App WebView'];
+const OS = ['iOS 17.5','Android 14','Windows 11','macOS Sonoma','Android 10 (Rooted)'];
+const AUTH = ['OTP + PIN','Biometric','Password Only','OTP + Biometric','2FA App'];
+const FIRSTS = ['Rohan','Priya','Aman','Sneha','Vikram','Anjali','Rahul','Kavita','Suresh','Meera','Arjun','Divya','Karan','Neha','Manish','Pooja','Sanjay','Ritu','Deepak','Swati','Nikhil','Isha','Rajesh','Anita','Vivek','Shreya'];
+const LASTS = ['Sharma','Verma','Patil','Deshmukh','Kulkarni','Joshi','Gupta','Reddy','Nair','Iyer','Singh','Rane','Bhosale','Mehta','Kumar','Chavan','Pillai','Rao','Naidu','Kapoor'];
+function rand(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+function pick(arr){return arr[rand(0,arr.length-1)];}
+function riskBand(score){ if(score<=30) return 'safe'; if(score<=60) return 'review'; if(score<=85) return 'high'; return 'block'; }
+function riskLabel(b){return {safe:'Safe',review:'Review',high:'High Risk',block:'Blocked'}[b];}
+
+const REASON_POOL = ['New Device Detected','VPN Usage Detected','Login From Different Country','Unusual Login Time','High Transaction Amount','Suspicious Merchant Category','Impossible Travel Pattern','Behavioural Change Detected','Multiple Failed Auth Attempts','SIM Swap Signal'];
+
+function genTransactions(n){
+  const list = [];
+  for(let i=0;i<n;i++){
+    const score = Math.random() < 0.72 ? rand(2,30) : (Math.random()<0.6 ? rand(31,60) : (Math.random()<0.6? rand(61,85): rand(86,99)));
+    const band = riskBand(score);
+    const name = pick(FIRSTS)+' '+pick(LASTS);
+    const numReasons = band==='safe'?0: band==='review'?rand(1,2):band==='high'?rand(2,3):rand(3,5);
+    const reasons = [...REASON_POOL].sort(()=>Math.random()-.5).slice(0,numReasons).map(r=>({name:r, pct: rand(58,98)}));
+    list.push({
+      id:'TXN'+(100000+i),
+      customer:'CUST'+(20000+rand(0,4500)),
+      name,
+      account:'XXXX'+rand(1000,9999),
+      amount: rand(500,250000)/(band==='safe'?rand(1,3):1),
+      merchant: pick(MERCHANTS),
+      location: pick(CITIES),
+      device: pick(DEVICES),
+      browser: pick(BROWSERS),
+      os: pick(OS),
+      ip: `${rand(10,223)}.${rand(0,255)}.${rand(0,255)}.${rand(1,254)}`,
+      vpn: Math.random()<0.18,
+      auth: pick(AUTH),
+      score, band,
+      status: band==='block'?'Blocked': band==='high'?'Flagged': band==='review'?'Under Review':'Approved',
+      time: new Date(Date.now() - rand(0,72)*3600*1000 - rand(0,59)*60000),
+      reasons,
+      type: pick(['UPI Transfer','NEFT','IMPS','Card Payment','ATM Withdrawal','Net Banking']),
+    });
+  }
+  return list.sort((a,b)=>b.time-a.time);
+}
+const TRANSACTIONS = genTransactions(1240);
+
+function fmtINR(v){return '₹'+Math.round(v).toLocaleString('en-IN');}
+function fmtTime(d){return d.toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});}
+function riskPillHtml(band,score){return `<span class="risk-pill risk-${band}"><span class="dot risk-${band}-bg"></span>${riskLabel(band)} · ${score}</span>`;}
+
+/* ============================================================
+   PAGE BUILDERS
+=============================================================*/
+const pages = {};
+
+/* ---------- DASHBOARD ---------- */
+pages.dashboard = () => {
+  const total = TRANSACTIONS.length;
+  const blocked = TRANSACTIONS.filter(t=>t.band==='block').length;
+  const high = TRANSACTIONS.filter(t=>t.band==='high').length;
+  const med = TRANSACTIONS.filter(t=>t.band==='review').length;
+  const susDevices = new Set(TRANSACTIONS.filter(t=>t.band!=='safe').map(t=>t.device)).size;
+  const activeAlerts = blocked+high;
+  const avgRisk = Math.round(TRANSACTIONS.reduce((s,t)=>s+t.score,0)/total);
+
+  const kpis = [
+    ['tx','Total Transactions Today', total.toLocaleString('en-IN'), '+8.2%','up'],
+    ['alert','Blocked Transactions', blocked.toLocaleString('en-IN'), '+3.1%','down'],
+    ['threat','High Risk Transactions', high.toLocaleString('en-IN'), '+1.4%','down'],
+    ['device','Medium Risk Transactions', med.toLocaleString('en-IN'), '-2.0%','up'],
+    ['device','Suspicious Devices', susDevices, '+5','down'],
+    ['bell','Active Alerts', activeAlerts, '+12','down'],
+    ['engine','Average Risk Score', avgRisk, '-1.2 pts','up'],
+    ['model','AI Model Accuracy', '97.4%', '+0.3%','up'],
+  ];
+  const kpiHtml = kpis.map(([icon,lbl,val,delta,dir],i)=>`
+    <div class="card kpi" style="animation-delay:${i*0.05}s">
+      <div class="icon-wrap" style="background:rgba(0,91,172,0.1); color:var(--mb-blue);">${ic(icon)}</div>
+      <div class="val">${val}</div>
+      <div class="lbl">${lbl}</div>
+      <span class="delta ${dir}">${dir==='up'?'▲':'▼'} ${delta}</span>
+    </div>`).join('');
+
+  return `
+  <div class="page-head">
+    <div><div class="eyebrow">Security Operations Center</div><h2>Fraud &amp; Cybersecurity Overview</h2><p>Real-time correlation across ${total.toLocaleString('en-IN')} transactions in the last 24 hours</p></div>
+    <div class="toolbar"><span class="tag">● AI Core Live</span><button class="btn btn-blue" onclick="goPage('live')">Open Live Monitor</button></div>
+  </div>
+  <div class="kpi-grid">${kpiHtml}</div>
+  <div class="grid-2" style="margin-bottom:16px;">
+    <div class="card">
+      <h3>Transaction Volume vs Risk Score (24h)</h3><div class="card-sub">Correlated telemetry + transaction stream</div>
+      <canvas id="chartVolume" height="230"></canvas>
+    </div>
+    <div class="card">
+      <h3>Risk Distribution</h3><div class="card-sub">Current session breakdown</div>
+      <canvas id="chartRisk" height="230"></canvas>
+    </div>
+  </div>
+  <div class="grid-3">
+    <div class="card">
+      <h3>Top Fraud Reasons</h3><div class="card-sub">Explainable AI signals</div>
+      <canvas id="chartReasons" height="200"></canvas>
+    </div>
+    <div class="card" style="grid-column:span 2;">
+      <h3>Recent Critical Alerts</h3><div class="card-sub">Requires analyst attention</div>
+      <table><thead><tr><th>Customer</th><th>Merchant</th><th>Amount</th><th>Risk</th><th>Time</th></tr></thead>
+      <tbody>${TRANSACTIONS.filter(t=>t.band==='block'||t.band==='high').slice(0,6).map(t=>`
+        <tr onclick="openTx('${t.id}')"><td>${t.name}</td><td>${t.merchant}</td><td class="mono">${fmtINR(t.amount)}</td><td>${riskPillHtml(t.band,t.score)}</td><td>${fmtTime(t.time)}</td></tr>
+      `).join('')}</tbody></table>
+    </div>
+  </div>`;
+};
+
+function mountDashboardCharts(){
+  const ctx1 = document.getElementById('chartVolume');
+  if(ctx1){
+    const hours = Array.from({length:24},(_,i)=>`${i}:00`);
+    new Chart(ctx1,{type:'line',data:{labels:hours,datasets:[
+      {label:'Transactions',data:hours.map(()=>rand(200,900)),borderColor:'#005BAC',backgroundColor:'rgba(0,91,172,0.1)',tension:.4,fill:true,yAxisID:'y'},
+      {label:'Avg Risk Score',data:hours.map(()=>rand(15,55)),borderColor:'#FDB913',backgroundColor:'rgba(253,185,19,0.08)',tension:.4,fill:true,yAxisID:'y1'}
+    ]},options:{responsive:true,interaction:{mode:'index',intersect:false},scales:{y:{position:'left',grid:{color:'rgba(0,0,0,0.05)'}},y1:{position:'right',grid:{display:false}}},plugins:{legend:{position:'bottom',labels:{boxWidth:10,font:{size:10.5}}}}}});
+  }
+  const ctx2 = document.getElementById('chartRisk');
+  if(ctx2){
+    const counts = {safe:0,review:0,high:0,block:0};
+    TRANSACTIONS.forEach(t=>counts[t.band]++);
+    new Chart(ctx2,{type:'doughnut',data:{labels:['Safe','Review','High Risk','Blocked'],datasets:[{data:[counts.safe,counts.review,counts.high,counts.block],backgroundColor:['#1CA94C','#F0B90B','#F5820A','#E63946'],borderWidth:0}]},options:{cutout:'68%',plugins:{legend:{position:'bottom',labels:{boxWidth:10,font:{size:10.5}}}}}});
+  }
+  const ctx3 = document.getElementById('chartReasons');
+  if(ctx3){
+    const tally = {};
+    TRANSACTIONS.forEach(t=>t.reasons.forEach(r=>tally[r.name]=(tally[r.name]||0)+1));
+    const sorted = Object.entries(tally).sort((a,b)=>b[1]-a[1]).slice(0,6);
+    new Chart(ctx3,{type:'bar',data:{labels:sorted.map(s=>s[0]),datasets:[{data:sorted.map(s=>s[1]),backgroundColor:'#005BAC',borderRadius:6}]},options:{indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{grid:{color:'rgba(0,0,0,0.05)'}},y:{grid:{display:false}}}}});
+  }
+}
+
+/* ---------- LIVE MONITORING ---------- */
+let liveTimer=null, livePaused=false, liveFeed=[];
+pages.live = () => {
+  liveFeed = TRANSACTIONS.slice(0,60);
+  return `
+  <div class="page-head">
+    <div><div class="eyebrow">Real-Time Stream</div><h2>Live Transaction Monitoring</h2><p>Streaming correlated transaction + telemetry events</p></div>
+    <div class="toolbar">
+      <input class="search-sm" placeholder="Search customer, account, IP..." id="liveSearch" oninput="renderLiveTable()">
+      <div class="pill-toggle" id="liveFilter">
+        <button class="active" data-f="all" onclick="setLiveFilter('all')">All</button>
+        <button data-f="block" onclick="setLiveFilter('block')">Blocked</button>
+        <button data-f="high" onclick="setLiveFilter('high')">High</button>
+        <button data-f="review" onclick="setLiveFilter('review')">Medium</button>
+      </div>
+      <button class="btn" id="pauseBtn" onclick="toggleLive()">⏸ Pause Stream</button>
+      <button class="btn btn-blue" onclick="exportCsv()">⬇ Export</button>
+    </div>
+  </div>
+  <div class="card-flat" style="padding:0; overflow:hidden;">
+    <div style="max-height:600px; overflow-y:auto;">
+    <table><thead><tr><th>Customer</th><th>Account</th><th>Amount</th><th>Merchant</th><th>Location</th><th>Device</th><th>Risk Score</th><th>Status</th><th>Time</th></tr></thead>
+    <tbody id="liveTbody"></tbody></table>
+    </div>
+  </div>`;
+};
+let liveFilterVal='all';
+function setLiveFilter(f){liveFilterVal=f; document.querySelectorAll('#liveFilter button').forEach(b=>b.classList.toggle('active',b.dataset.f===f)); renderLiveTable();}
+function renderLiveTable(){
+  const tbody = document.getElementById('liveTbody'); if(!tbody) return;
+  const q = (document.getElementById('liveSearch')?.value||'').toLowerCase();
+  let rows = liveFeed.filter(t=> (liveFilterVal==='all'||t.band===liveFilterVal) && (!q || t.customer.toLowerCase().includes(q) || t.account.toLowerCase().includes(q) || t.ip.includes(q) || t.name.toLowerCase().includes(q)));
+  tbody.innerHTML = rows.slice(0,150).map(t=>`
+    <tr onclick="openTx('${t.id}')">
+      <td><b>${t.name}</b><br><span class="mono" style="color:var(--ink-soft);font-size:10.5px;">${t.customer}</span></td>
+      <td class="mono">${t.account}</td>
+      <td class="mono">${fmtINR(t.amount)}</td>
+      <td>${t.merchant}</td>
+      <td>${t.location}</td>
+      <td>${t.device}</td>
+      <td>${riskPillHtml(t.band,t.score)}</td>
+      <td>${t.status}</td>
+      <td style="color:var(--ink-soft);font-size:11px;">${fmtTime(t.time)}</td>
+    </tr>`).join('');
+}
+function toggleLive(){
+  livePaused = !livePaused;
+  document.getElementById('pauseBtn').innerHTML = livePaused? '▶ Resume Stream':'⏸ Pause Stream';
+}
+function exportCsv(){
+  alert('Exporting current view as CSV (demo prototype — file generation simulated).');
+}
+function startLiveTicker(){
+  if(liveTimer) clearInterval(liveTimer);
+  liveTimer = setInterval(()=>{
+    if(livePaused) return;
+    const nt = genTransactions(1)[0];
+    nt.time = new Date();
+    liveFeed.unshift(nt);
+    TRANSACTIONS.unshift(nt);
+    if(liveFeed.length>200) liveFeed.pop();
+    if(document.getElementById('liveTbody')) renderLiveTable();
+  }, 2600);
+}
+
+/* ---------- TRANSACTION ANALYSIS ---------- */
+pages.txanalysis = () => `
+  <div class="page-head">
+    <div><div class="eyebrow">Behavioural Analysis</div><h2>Transaction Analysis</h2><p>Pattern analysis across amount, channel and merchant category</p></div>
+  </div>
+  <div class="grid-2" style="margin-bottom:16px;">
+    <div class="card"><h3>Transactions by Type</h3><div class="card-sub">Channel distribution</div><canvas id="chartType" height="230"></canvas></div>
+    <div class="card"><h3>Amount Bands vs Risk</h3><div class="card-sub">Where fraud concentrates</div><canvas id="chartAmt" height="230"></canvas></div>
+  </div>
+  <div class="card-flat" style="padding:0; overflow:hidden;">
+    <div style="padding:16px 18px 0;"><h3>All Transactions</h3><div class="card-sub">${TRANSACTIONS.length.toLocaleString('en-IN')} records</div></div>
+    <div style="max-height:520px; overflow-y:auto; padding-bottom:6px;">
+    <table><thead><tr><th>ID</th><th>Customer</th><th>Type</th><th>Amount</th><th>Risk</th><th>Status</th></tr></thead>
+    <tbody>${TRANSACTIONS.slice(0,200).map(t=>`<tr onclick="openTx('${t.id}')"><td class="mono">${t.id}</td><td>${t.name}</td><td>${t.type}</td><td class="mono">${fmtINR(t.amount)}</td><td>${riskPillHtml(t.band,t.score)}</td><td>${t.status}</td></tr>`).join('')}</tbody></table>
+    </div>
+  </div>`;
+function mountTxAnalysisCharts(){
+  const types = {}; TRANSACTIONS.forEach(t=>types[t.type]=(types[t.type]||0)+1);
+  const c1 = document.getElementById('chartType');
+  if(c1) new Chart(c1,{type:'polarArea',data:{labels:Object.keys(types),datasets:[{data:Object.values(types),backgroundColor:['#005BAC','#3D8BD9','#FDB913','#1CA94C','#F0B90B','#F5820A']}]},options:{plugins:{legend:{position:'bottom',labels:{boxWidth:10,font:{size:10}}}}}});
+  const bands = ['<1k','1k-10k','10k-50k','50k-1L','>1L'];
+  const bandData = [0,0,0,0,0]; const riskData=[0,0,0,0,0];
+  TRANSACTIONS.forEach(t=>{
+    let idx = t.amount<1000?0:t.amount<10000?1:t.amount<50000?2:t.amount<100000?3:4;
+    bandData[idx]++; riskData[idx]+=t.score;
+  });
+  const c2 = document.getElementById('chartAmt');
+  if(c2) new Chart(c2,{type:'bar',data:{labels:bands,datasets:[
+    {label:'Volume',data:bandData,backgroundColor:'#3D8BD9',borderRadius:6,yAxisID:'y'},
+    {label:'Avg Risk',data:bandData.map((b,i)=>b?Math.round(riskData[i]/b):0),backgroundColor:'#FDB913',borderRadius:6,yAxisID:'y1'}
+  ]},options:{scales:{y:{position:'left'},y1:{position:'right',grid:{display:false}}},plugins:{legend:{position:'bottom',labels:{boxWidth:10,font:{size:10}}}}}});
+}
+
+/* ---------- TELEMETRY ---------- */
+pages.telemetry = () => {
+  const feed = [
+    ['Failed Login Attempt','CUST24417 · IP 103.22.14.9','2 min ago','high'],
+    ['New Device Fingerprint','CUST20981 · OnePlus 12','5 min ago','review'],
+    ['Geo-location Change','CUST23310 · Mumbai → Lagos','9 min ago','block'],
+    ['VPN Connection Detected','CUST21875 · NordVPN exit node','14 min ago','high'],
+    ['Malware Signature Match','Device DVC-88213','21 min ago','block'],
+    ['Successful Biometric Auth','CUST20044 · iPhone 15 Pro','26 min ago','safe'],
+    ['Suspicious IP Reputation','185.220.101.4 (Tor exit)','33 min ago','block'],
+    ['Browser Fingerprint Mismatch','CUST22190 · Chrome→Unknown','41 min ago','review'],
+  ];
+  return `
+  <div class="page-head">
+    <div><div class="eyebrow">Signal Layer</div><h2>Cybersecurity Telemetry</h2><p>Login, network, device and threat-intelligence signals feeding the correlation engine</p></div>
+  </div>
+  <div class="grid-4" style="margin-bottom:16px;">
+    ${[['Failed Logins (24h)','4,812','block'],['Firewall Events','18,204','high'],['Geo Anomalies','392','review'],['Malware Alerts','27','block']].map(([l,v,b])=>`
+    <div class="card kpi"><div class="icon-wrap" style="background:rgba(230,57,70,0.1); color:var(--block);">${ic('telemetry')}</div><div class="val">${v}</div><div class="lbl">${l}</div></div>`).join('')}
+  </div>
+  <div class="grid-2" style="margin-bottom:16px;">
+    <div class="card"><h3>Network Traffic &amp; Auth Events</h3><div class="card-sub">Last 24 hours</div><canvas id="chartTelemetry" height="230"></canvas></div>
+    <div class="card">
+      <h3>Live Telemetry Timeline</h3><div class="card-sub">Cross-system event stream</div>
+      <div class="tl" style="margin-top:14px;">
+        ${feed.map(([t,d,ago,band])=>`<div class="tl-item"><b>${t} ${riskPillHtml(band, band==='safe'?12:band==='review'?45:band==='high'?70:92).replace(/·.*?<\/span>/,'</span>')}</b><span>${d} · ${ago}</span></div>`).join('')}
+      </div>
+    </div>
+  </div>
+  <div class="grid-3">
+    <div class="card"><h3>Top Suspicious IPs</h3><div class="card-sub">By risk contribution</div>
+      <table><thead><tr><th>IP Address</th><th>Events</th><th>Risk</th></tr></thead><tbody>
+      ${Array.from({length:5},()=>({ip:`${rand(10,223)}.${rand(0,255)}.${rand(0,255)}.${rand(1,254)}`,ev:rand(4,88)})).sort((a,b)=>b.ev-a.ev).map(r=>`<tr><td class="mono">${r.ip}</td><td>${r.ev}</td><td>${riskPillHtml('block',rand(88,99))}</td></tr>`).join('')}
+      </tbody></table>
+    </div>
+    <div class="card" style="grid-column:span 2;">
+      <h3>Device &amp; Browser Fingerprint Mix</h3><div class="card-sub">Devices seen across sessions</div>
+      <canvas id="chartDeviceMix" height="150"></canvas>
+    </div>
+  </div>`;
+};
+function mountTelemetryCharts(){
+  const c1 = document.getElementById('chartTelemetry');
+  const hrs = Array.from({length:12},(_,i)=>`${i*2}:00`);
+  if(c1) new Chart(c1,{type:'bar',data:{labels:hrs,datasets:[
+    {label:'Auth Events',data:hrs.map(()=>rand(200,1200)),backgroundColor:'#005BAC',borderRadius:5},
+    {label:'Failed Logins',data:hrs.map(()=>rand(20,220)),backgroundColor:'#E63946',borderRadius:5}
+  ]},options:{plugins:{legend:{position:'bottom',labels:{boxWidth:10,font:{size:10}}}},scales:{x:{grid:{display:false}}}}});
+  const dm = {}; TRANSACTIONS.forEach(t=>dm[t.device]=(dm[t.device]||0)+1);
+  const c2 = document.getElementById('chartDeviceMix');
+  if(c2) new Chart(c2,{type:'bar',data:{labels:Object.keys(dm),datasets:[{data:Object.values(dm),backgroundColor:'#FDB913',borderRadius:6}]},options:{plugins:{legend:{display:false}},scales:{y:{grid:{color:'rgba(0,0,0,0.05)'}}}}});
+}
+
+/* ---------- AI CORRELATION ENGINE ---------- */
+pages.engine = () => `
+  <div class="page-head">
+    <div><div class="eyebrow">Core Intelligence</div><h2>AI Correlation Engine</h2><p>Fusing five independent signal streams into one explainable fraud prediction</p></div>
+  </div>
+  <div class="card">
+    <div class="engine-wrap">
+      <div class="engine-inputs">
+        ${[['tx','Transaction Behaviour'],['live','Login Behaviour'],['device','Device Fingerprint'],['network','Network Activity'],['threat','Threat Intelligence']].map(([icn,l])=>`
+        <div class="engine-node"><div class="n-ic">${ic(icn)}</div><b>${l}</b></div>`).join('')}
+      </div>
+      <div class="flow-line"></div>
+      <div class="core-ring"><div class="core-inner"><b>AI Core</b><span>CORRELATING</span></div></div>
+      <div class="flow-line"></div>
+      <div class="output-row">
+        <div class="output-chip card-flat"><div style="font-size:10.5px; color:var(--ink-soft); font-weight:700;">FRAUD PREDICTION</div><div style="font-size:16px; font-weight:700; margin-top:4px;">Suspicious Pattern</div></div>
+        <div class="output-chip card-flat"><div style="font-size:10.5px; color:var(--ink-soft); font-weight:700;">RISK SCORE</div><div style="font-size:22px; font-weight:800; color:var(--high); font-family:var(--font-display);">72 / 100</div></div>
+        <div class="output-chip card-flat"><div style="font-size:10.5px; color:var(--ink-soft); font-weight:700;">CONFIDENCE</div><div style="font-size:16px; font-weight:700;">94.2%</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="page-head" style="margin-top:26px;">
+    <div><div class="eyebrow">Ensemble</div><h2 style="font-size:17px;">AI Models Used</h2></div>
+  </div>
+  <div class="grid-3">
+    ${[
+      ['engine','Isolation Forest','Detects abnormal user behaviour and unknown fraud patterns not seen in training data.',['99.1%','Anomaly Recall'],['0.4s','Avg Latency']],
+      ['model','XGBoost','Classifies fraudulent vs legitimate transactions using historical labelled data.',['97.8%','Accuracy'],['0.2s','Avg Latency']],
+      ['telemetry','LSTM','Learns customer behavioural sequences over time to identify unusual activity.',['96.3%','Sequence Acc.'],['0.6s','Avg Latency']],
+      ['network','Graph Neural Network','Detects hidden relationships between users, devices, merchants and IP addresses.',['95.7%','Link Precision'],['0.9s','Avg Latency']],
+      ['eye','Explainable AI (SHAP)','Explains why the AI classified a transaction as suspicious for analyst review.',['100%','Coverage'],['0.1s','Avg Latency']],
+      ['engine','Ensemble Meta-Scorer','Combines all model outputs into one calibrated 0–100 risk score.',['97.4%','Overall Acc.'],['1.1s','End-to-End']],
+    ].map(([icn,name,desc,m1,m2])=>`
+    <div class="card model-card">
+      <div class="m-head"><div class="m-ic">${ic(icn)}</div><h3>${name}</h3></div>
+      <p>${desc}</p>
+      <div class="m-metrics"><div>${m1[1]}<b>${m1[0]}</b></div><div>${m2[1]}<b>${m2[0]}</b></div></div>
+    </div>`).join('')}
+  </div>`;
+
+/* ---------- FRAUD ALERTS ---------- */
+pages.alerts = () => {
+  const alertList = TRANSACTIONS.filter(t=>t.band!=='safe').slice(0,24);
+  const sevMap = {block:'critical',high:'high',review:'medium'};
+  return `
+  <div class="page-head">
+    <div><div class="eyebrow">Response Queue</div><h2>Fraud Alerts</h2><p>Prioritized, explainable alerts requiring analyst action</p></div>
+    <div class="pill-toggle" id="alertFilter">
+      <button class="active" data-f="all" onclick="setAlertFilter('all')">All</button>
+      <button data-f="critical" onclick="setAlertFilter('critical')">Critical</button>
+      <button data-f="high" onclick="setAlertFilter('high')">High</button>
+      <button data-f="medium" onclick="setAlertFilter('medium')">Medium</button>
+    </div>
+  </div>
+  <div id="alertsList" style="display:flex; flex-direction:column; gap:12px;"></div>`;
+  window.__alertData = alertList.map(t=>({...t, sev:sevMap[t.band]}));
+};
+let alertFilterVal='all';
+function setAlertFilter(f){alertFilterVal=f; document.querySelectorAll('#alertFilter button').forEach(b=>b.classList.toggle('active',b.dataset.f===f)); renderAlerts();}
+function renderAlerts(){
+  const el = document.getElementById('alertsList'); if(!el) return;
+  const sevLabel = {critical:'Critical',high:'High',medium:'Medium'};
+  const rows = window.__alertData.filter(a=> alertFilterVal==='all' || a.sev===alertFilterVal);
+  el.innerHTML = rows.map(a=>`
+    <div class="card alert-card">
+      <div class="alert-severity sev-${a.sev}"></div>
+      <div style="flex:1;">
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:6px;">
+          <b style="font-size:13.5px;">${a.name} · ${a.id}</b>
+          <span class="risk-pill risk-${a.sev==='critical'?'block':a.sev==='high'?'high':'review'}">${sevLabel[a.sev]}</span>
+          <span style="font-size:11px; color:var(--ink-soft);">${fmtTime(a.time)}</span>
+        </div>
+        <div style="font-size:12px; color:var(--ink-soft); margin-bottom:8px;">${a.merchant} · ${fmtINR(a.amount)} · Risk Score <b style="color:var(--ink)">${a.score}</b></div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:4px;">${a.reasons.slice(0,3).map(r=>`<span class="tag">${r.name}</span>`).join('')}</div>
+        <div class="alert-actions">
+          <button class="btn btn-sm" style="border-color:var(--safe); color:var(--safe);" onclick="event.stopPropagation()">✓ Approve</button>
+          <button class="btn btn-sm" onclick="openTx('${a.id}')">🔍 Review</button>
+          <button class="btn btn-sm btn-red" onclick="event.stopPropagation()">⛔ Block Transaction</button>
+          <button class="btn btn-sm" onclick="event.stopPropagation()">🧊 Freeze Account</button>
+          <button class="btn btn-sm" onclick="event.stopPropagation()">✉ Notify Customer</button>
+          <button class="btn btn-sm" onclick="event.stopPropagation()">⤴ Escalate Case</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+/* ---------- FRAUD INVESTIGATION ---------- */
+pages.investigation = () => {
+  const c = TRANSACTIONS[3];
+  return `
+  <div class="page-head">
+    <div><div class="eyebrow">Case Workspace</div><h2>Fraud Investigation</h2><p>Deep-dive workspace for case ${c.id} · ${c.name}</p></div>
+    <button class="btn btn-gold" onclick="openTx('${c.id}')">Open Full Transaction Detail</button>
+  </div>
+  <div class="grid-2" style="margin-bottom:16px;">
+    <div class="card">
+      <h3>Customer Timeline</h3><div class="card-sub">Cross-referenced login &amp; transaction events</div>
+      <div class="tl" style="margin-top:14px;">
+        <div class="tl-item"><b>Login from new device — OnePlus 12</b><span>Today, 09:12 · Mumbai</span></div>
+        <div class="tl-item"><b>NEFT transfer of ${fmtINR(c.amount)} to ${c.merchant}</b><span>Today, 09:14</span></div>
+        <div class="tl-item"><b>VPN endpoint detected mid-session</b><span>Today, 09:15</span></div>
+        <div class="tl-item"><b>AI flagged transaction — Risk ${c.score}</b><span>Today, 09:15</span></div>
+        <div class="tl-item"><b>Case auto-escalated to Fraud Analyst</b><span>Today, 09:16</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Risk Trend (30 days)</h3><div class="card-sub">Customer behavioural risk drift</div>
+      <canvas id="chartRiskTrend" height="230"></canvas>
+    </div>
+  </div>
+  <div class="grid-3">
+    <div class="card"><h3>Known Devices</h3><div class="card-sub">3 linked devices</div>
+      <table><tbody>
+        <tr><td>iPhone 15 Pro</td><td style="text-align:right;"><span class="risk-pill risk-safe">Trusted</span></td></tr>
+        <tr><td>Windows 11 Desktop</td><td style="text-align:right;"><span class="risk-pill risk-safe">Trusted</span></td></tr>
+        <tr><td>OnePlus 12</td><td style="text-align:right;"><span class="risk-pill risk-review">New</span></td></tr>
+      </tbody></table>
+    </div>
+    <div class="card"><h3>Known IP Addresses</h3><div class="card-sub">Session origin history</div>
+      <table><tbody>
+        <tr><td class="mono">49.36.88.201</td><td style="text-align:right;"><span class="risk-pill risk-safe">Home ISP</span></td></tr>
+        <tr><td class="mono">103.22.14.9</td><td style="text-align:right;"><span class="risk-pill risk-block">VPN Exit</span></td></tr>
+        <tr><td class="mono">10.220.4.61</td><td style="text-align:right;"><span class="risk-pill risk-review">Office NAT</span></td></tr>
+      </tbody></table>
+    </div>
+    <div class="card"><h3>Relationship Graph</h3><div class="card-sub">Customer network</div>
+      <div id="gnnMini"></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px;">
+    <h3>Behaviour Analysis</h3><div class="card-sub">Deviation from established baseline</div>
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:10px;">
+      ${[['Avg Transaction Amount','+312%','block'],['Login Frequency','+40%','review'],['New Merchant Usage','+5 merchants','high'],['Session Duration','-65%','review']].map(([l,v,b])=>`
+      <div class="detail-item"><div class="k">${l}</div><div class="v" style="color:var(--${b==='block'?'block':b==='high'?'high':'review'})">${v}</div></div>`).join('')}
+    </div>
+  </div>`;
+};
+function mountInvestigationCharts(){
+  const c = document.getElementById('chartRiskTrend');
+  if(c){
+    const days = Array.from({length:30},(_,i)=>`D${i+1}`);
+    new Chart(c,{type:'line',data:{labels:days,datasets:[{data:days.map((_,i)=>i>25?rand(65,90):rand(10,35)),borderColor:'#E63946',backgroundColor:'rgba(230,57,70,0.08)',fill:true,tension:.35,pointRadius:0}]},options:{plugins:{legend:{display:false}},scales:{y:{min:0,max:100,grid:{color:'rgba(0,0,0,0.05)'}}}}});
+  }
+  const mini = document.getElementById('gnnMini');
+  if(mini) mini.innerHTML = buildGraphSvg(240);
+}
+
+/* ---------- DEVICE MONITORING ---------- */
+pages.devices = () => {
+  const devMap = {};
+  TRANSACTIONS.forEach(t=>{ devMap[t.device] = devMap[t.device] || {device:t.device, count:0, maxRisk:0, users:new Set()}; devMap[t.device].count++; devMap[t.device].maxRisk=Math.max(devMap[t.device].maxRisk,t.score); devMap[t.device].users.add(t.customer);});
+  const rows = Object.values(devMap).sort((a,b)=>b.maxRisk-a.maxRisk);
+  return `
+  <div class="page-head"><div><div class="eyebrow">Endpoint Trust</div><h2>Device Monitoring</h2><p>Fingerprinted devices across the customer base</p></div></div>
+  <div class="grid-4" style="margin-bottom:16px;">
+    ${[['Total Devices Seen',rows.length],['Unrooted / Trusted',rows.filter(r=>!r.device.includes('Unknown')).length],['Rooted / Jailbroken',rows.filter(r=>r.device.includes('Unknown')||r.device.includes('Rooted')).length],['Devices Flagged',rows.filter(r=>r.maxRisk>60).length]].map(([l,v])=>`
+    <div class="card kpi"><div class="icon-wrap" style="background:rgba(0,91,172,0.1); color:var(--mb-blue);">${ic('device')}</div><div class="val">${v}</div><div class="lbl">${l}</div></div>`).join('')}
+  </div>
+  <div class="card-flat" style="padding:0;">
+    <div style="padding:16px 18px 0;"><h3>Device Registry</h3></div>
+    <div style="padding:0 4px 6px;">
+    <table><thead><tr><th>Device</th><th>Linked Customers</th><th>Sessions</th><th>Max Risk Seen</th><th>Status</th></tr></thead>
+    <tbody>${rows.map(r=>`<tr><td>${r.device}</td><td>${r.users.size}</td><td>${r.count}</td><td>${riskPillHtml(riskBand(r.maxRisk),r.maxRisk)}</td><td>${r.maxRisk>75?'⛔ Blocked':r.maxRisk>50?'⚠ Monitoring':'✓ Trusted'}</td></tr>`).join('')}</tbody></table>
+    </div>
+  </div>`;
+};
+
+/* ---------- THREAT INTELLIGENCE ---------- */
+pages.threat = () => `
+  <div class="page-head"><div><div class="eyebrow">External Signals</div><h2>Threat Intelligence</h2><p>Aggregated feeds from global threat intel providers</p></div>
+    <span class="tag">Feed synced 3 min ago</span>
+  </div>
+  <div class="grid-2" style="margin-bottom:16px;">
+    <div class="card"><h3>Malicious IP Addresses</h3><div class="card-sub">Flagged by 3+ intelligence sources</div>
+      <table><thead><tr><th>IP</th><th>Category</th><th>Confidence</th></tr></thead><tbody>
+      ${Array.from({length:6},()=>({ip:`${rand(10,223)}.${rand(0,255)}.${rand(0,255)}.${rand(1,254)}`,cat:pick(['Tor Exit Node','Botnet C2','Known Fraud Ring','Proxy Farm','Credential Stuffing'])})).map(r=>`<tr><td class="mono">${r.ip}</td><td>${r.cat}</td><td>${riskPillHtml('block',rand(85,99))}</td></tr>`).join('')}
+      </tbody></table>
+    </div>
+    <div class="card"><h3>Compromised / Blacklisted Devices</h3><div class="card-sub">Cross-bank shared intelligence</div>
+      <table><thead><tr><th>Device ID</th><th>Reason</th><th>Status</th></tr></thead><tbody>
+      ${Array.from({length:6},()=>({d:'DVC-'+rand(10000,99999),r:pick(['Malware Detected','Rooted Device Fraud','SIM Swap Linked','Stolen Device Report'])})).map(r=>`<tr><td class="mono">${r.d}</td><td>${r.r}</td><td><span class="risk-pill risk-block">Blacklisted</span></td></tr>`).join('')}
+      </tbody></table>
+    </div>
+  </div>
+  <div class="grid-3">
+    <div class="card"><h3>Dark Web Alerts</h3><div class="card-sub">Credential leak monitoring</div>
+      <div class="tl">
+        <div class="tl-item"><b>142 customer credentials found on paste site</b><span>2 hrs ago</span></div>
+        <div class="tl-item"><b>Card BIN pattern match on carding forum</b><span>6 hrs ago</span></div>
+        <div class="tl-item"><b>New phishing kit targeting BoM branding</b><span>1 day ago</span></div>
+      </div>
+    </div>
+    <div class="card" style="grid-column:span 2;"><h3>Known Malware Indicators (IOCs)</h3><div class="card-sub">Hashes &amp; signatures observed in session telemetry</div>
+      <table><thead><tr><th>Indicator</th><th>Type</th><th>Severity</th></tr></thead><tbody>
+      <tr><td class="mono">a44f...e21c</td><td>SHA-256 · Banking Trojan</td><td><span class="risk-pill risk-block">Critical</span></td></tr>
+      <tr><td class="mono">9b02...771a</td><td>SHA-256 · Overlay Malware</td><td><span class="risk-pill risk-high">High</span></td></tr>
+      <tr><td class="mono">com.fake.bomsecure</td><td>Android Package · Fake App</td><td><span class="risk-pill risk-block">Critical</span></td></tr>
+      </tbody></table>
+    </div>
+  </div>`;
+
+/* ---------- REPORTS ---------- */
+pages.reports = () => `
+  <div class="page-head"><div><div class="eyebrow">Insights</div><h2>Reports</h2><p>Daily, weekly and monthly fraud &amp; model performance reporting</p></div>
+    <div class="toolbar"><button class="btn">⬇ PDF</button><button class="btn">⬇ Excel</button><button class="btn">⬇ CSV</button></div>
+  </div>
+  <div class="pill-toggle" style="margin-bottom:16px; width:fit-content;">
+    <button class="active">Daily</button><button>Weekly</button><button>Monthly</button>
+  </div>
+  <div class="grid-2" style="margin-bottom:16px;">
+    <div class="card"><h3>Fraud Trend</h3><div class="card-sub">Blocked value over time</div><canvas id="chartFraudTrend" height="230"></canvas></div>
+    <div class="card"><h3>Risk Distribution</h3><div class="card-sub">Report period breakdown</div><canvas id="chartReportRisk" height="230"></canvas></div>
+  </div>
+  <div class="grid-3">
+    <div class="card"><h3>False Positive Rate</h3><div class="card-sub">Model calibration</div>
+      <div style="font-size:30px; font-weight:800; font-family:var(--font-display); color:var(--mb-blue);">2.1%</div>
+      <div class="pbar" style="margin-top:10px;"><div style="width:2.1%; background:var(--mb-blue);"></div></div>
+      <div style="font-size:11.5px; color:var(--ink-soft); margin-top:8px;">Down from 3.4% last cycle</div>
+    </div>
+    <div class="card"><h3>Analyst Performance</h3><div class="card-sub">Avg case resolution</div>
+      <table><tbody>
+      <tr><td>R. Kulkarni</td><td style="text-align:right;">4.2 min</td></tr>
+      <tr><td>S. Deshmukh</td><td style="text-align:right;">5.6 min</td></tr>
+      <tr><td>A. Rane</td><td style="text-align:right;">3.9 min</td></tr>
+      </tbody></table>
+    </div>
+    <div class="card"><h3>Model Accuracy</h3><div class="card-sub">Rolling 7-day</div><canvas id="chartAccTrend" height="150"></canvas></div>
+  </div>`;
+function mountReportsCharts(){
+  const days = Array.from({length:14},(_,i)=>`Day ${i+1}`);
+  const c1=document.getElementById('chartFraudTrend');
+  if(c1) new Chart(c1,{type:'bar',data:{labels:days,datasets:[{label:'Blocked Value (₹L)',data:days.map(()=>rand(8,42)),backgroundColor:'#E63946',borderRadius:5}]},options:{plugins:{legend:{display:false}}}});
+  const counts={safe:0,review:0,high:0,block:0}; TRANSACTIONS.forEach(t=>counts[t.band]++);
+  const c2=document.getElementById('chartReportRisk');
+  if(c2) new Chart(c2,{type:'pie',data:{labels:['Safe','Review','High','Blocked'],datasets:[{data:[counts.safe,counts.review,counts.high,counts.block],backgroundColor:['#1CA94C','#F0B90B','#F5820A','#E63946']}]},options:{plugins:{legend:{position:'bottom',labels:{boxWidth:10,font:{size:10}}}}}});
+  const c3=document.getElementById('chartAccTrend');
+  if(c3) new Chart(c3,{type:'line',data:{labels:Array.from({length:7},(_,i)=>'D'+(i+1)),datasets:[{data:[96.1,96.4,96.8,97.0,97.2,97.1,97.4],borderColor:'#005BAC',backgroundColor:'rgba(0,91,172,0.08)',fill:true,tension:.4,pointRadius:3}]},options:{plugins:{legend:{display:false}},scales:{y:{min:94,max:100}}}});
+}
+
+/* ---------- MODEL MONITORING ---------- */
+pages.modelmon = () => `
+  <div class="page-head"><div><div class="eyebrow">MLOps</div><h2>Model Monitoring</h2><p>Live performance &amp; drift monitoring for production models</p></div></div>
+  <div class="grid-4" style="margin-bottom:16px;">
+    ${[['Accuracy','97.4%'],['Precision','96.1%'],['Recall','95.8%'],['F1 Score','95.9%']].map(([l,v])=>`
+    <div class="card kpi"><div class="icon-wrap" style="background:rgba(28,169,76,0.1); color:var(--safe);">${ic('model')}</div><div class="val">${v}</div><div class="lbl">${l}</div></div>`).join('')}
+  </div>
+  <div class="grid-2" style="margin-bottom:16px;">
+    <div class="card"><h3>ROC Curve</h3><div class="card-sub">AUC 0.987</div><canvas id="chartRoc" height="230"></canvas></div>
+    <div class="card"><h3>Concept &amp; Data Drift</h3><div class="card-sub">PSI score over time</div><canvas id="chartDrift" height="230"></canvas></div>
+  </div>
+  <div class="grid-3">
+    <div class="card"><h3>Training Status</h3>
+      <div class="detail-item" style="margin-bottom:8px;"><div class="k">Status</div><div class="v" style="color:var(--safe);">● Healthy — Serving</div></div>
+      <div class="detail-item"><div class="k">Last Retrained</div><div class="v">3 days ago</div></div>
+    </div>
+    <div class="card"><h3>Model Versions</h3>
+      <table><tbody>
+      <tr><td>XGBoost v4.2</td><td style="text-align:right;"><span class="risk-pill risk-safe">Active</span></td></tr>
+      <tr><td>LSTM v2.1</td><td style="text-align:right;"><span class="risk-pill risk-safe">Active</span></td></tr>
+      <tr><td>GNN v1.6</td><td style="text-align:right;"><span class="risk-pill risk-review">Canary</span></td></tr>
+      </tbody></table>
+    </div>
+    <div class="card"><h3>Feature Importance</h3>
+      ${[['Transaction Amount Deviation',88],['Device Trust Score',76],['Login Geo Distance',71],['VPN Flag',63],['Merchant Risk Category',55]].map(([n,v])=>`
+      <div class="reason-row"><div class="rname">${n}</div><div class="reason-bar"><div style="width:${v}%"></div></div><div class="reason-pct">${v}%</div></div>`).join('')}
+    </div>
+  </div>`;
+function mountModelCharts(){
+  const c1=document.getElementById('chartRoc');
+  if(c1){
+    const fpr=[0,0.02,0.05,0.1,0.2,0.4,0.6,1]; const tpr=[0,0.55,0.78,0.88,0.94,0.97,0.99,1];
+    new Chart(c1,{type:'line',data:{labels:fpr,datasets:[{label:'ROC',data:tpr,borderColor:'#005BAC',backgroundColor:'rgba(0,91,172,0.08)',fill:true,tension:.3},{label:'Baseline',data:fpr,borderColor:'#C6D4E5',borderDash:[4,4],pointRadius:0}]},options:{plugins:{legend:{position:'bottom',labels:{boxWidth:10,font:{size:10}}}},scales:{x:{title:{display:true,text:'FPR',font:{size:10}}},y:{title:{display:true,text:'TPR',font:{size:10}}}}}});
+  }
+  const c2=document.getElementById('chartDrift');
+  if(c2){
+    const w=Array.from({length:10},(_,i)=>'W'+(i+1));
+    new Chart(c2,{type:'line',data:{labels:w,datasets:[{label:'Data Drift (PSI)',data:w.map(()=>(Math.random()*0.15).toFixed(2)),borderColor:'#F0B90B',tension:.4},{label:'Concept Drift (PSI)',data:w.map(()=>(Math.random()*0.1).toFixed(2)),borderColor:'#E63946',tension:.4}]},options:{plugins:{legend:{position:'bottom',labels:{boxWidth:10,font:{size:10}}}}}});
+  }
+}
+
+/* ---------- USER MANAGEMENT ---------- */
+pages.users = () => `
+  <div class="page-head"><div><div class="eyebrow">Access Control</div><h2>User Management</h2><p>Analyst, admin and fraud team access</p></div><button class="btn btn-blue">+ Invite User</button></div>
+  <div class="card-flat" style="padding:0;">
+    <div style="padding:0 4px;">
+    <table><thead><tr><th>Name</th><th>Employee ID</th><th>Role</th><th>Department</th><th>Status</th><th></th></tr></thead>
+    <tbody>${[['Rohan Kulkarni','BOM-SEC-4471','Administrator','SOC'],['Sneha Deshmukh','BOM-SEC-2210','Security Analyst','SOC'],['Amit Rane','BOM-SEC-3391','Fraud Analyst','Risk Mgmt'],['Priya Joshi','BOM-SEC-1187','Fraud Analyst','Risk Mgmt'],['Vikram Nair','BOM-SEC-5502','Security Analyst','Cyber Defense']].map(([n,id,r])=>`
+      <tr><td><b>${n}</b></td><td class="mono">${id}</td><td>${r}</td><td>${r.includes('Fraud')?'Risk Management':'SOC'}</td><td><span class="risk-pill risk-safe">Active</span></td><td><button class="btn btn-sm">Edit</button></td></tr>`).join('')}</tbody></table>
+    </div>
+  </div>`;
+
+/* ---------- SETTINGS ---------- */
+pages.settings = () => `
+  <div class="page-head"><div><div class="eyebrow">Configuration</div><h2>Admin Settings</h2><p>Platform-wide security &amp; integration configuration</p></div></div>
+  <div class="grid-3">
+    <div class="card"><h3>${ic('key')} API Keys</h3><div class="card-sub">Manage service credentials</div>
+      <div class="detail-item" style="margin-bottom:8px;"><div class="k">Core AI Service</div><div class="v mono">sk-••••••••7F2A</div></div>
+      <div class="detail-item"><div class="k">Threat Intel Feed</div><div class="v mono">ti-••••••••90C1</div></div>
+    </div>
+    <div class="card"><h3>${ic('lock')} Security Policies</h3>
+      <div style="font-size:12.5px; line-height:2;">✓ Enforce MFA for all analysts<br>✓ Session timeout — 15 min<br>✓ IP allow-listing enabled<br>✓ Auto-freeze on Critical alert</div>
+    </div>
+    <div class="card"><h3>${ic('bell')} Notifications</h3>
+      <div style="font-size:12.5px; line-height:2;">✓ Critical alerts → SMS + Email<br>✓ High risk → Dashboard + Email<br>○ Medium risk → Dashboard only</div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px;"><h3>Integrations</h3><div class="card-sub">Connected systems</div>
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:10px;">
+      ${['Core Banking System','Kafka Event Bus','MongoDB Cluster','PostgreSQL','AWS Cloud','Power BI','Threat Intel API','SMS Gateway'].map(s=>`<div class="detail-item" style="text-align:center;"><div class="v">${s}</div><span class="risk-pill risk-safe" style="margin-top:6px;">Connected</span></div>`).join('')}
+    </div>
+  </div>`;
+
+/* ---------- AUDIT LOGS ---------- */
+pages.audit = () => `
+  <div class="page-head"><div><div class="eyebrow">Compliance</div><h2>Audit Logs</h2><p>Immutable log of all analyst and system actions</p></div><button class="btn">⬇ Export Log</button></div>
+  <div class="card-flat" style="padding:0;">
+    <div style="padding:0 4px;">
+    <table><thead><tr><th>Timestamp</th><th>Actor</th><th>Action</th><th>Target</th><th>Result</th></tr></thead>
+    <tbody>${Array.from({length:14},()=>{
+      const actor = pick(['R. Kulkarni','S. Deshmukh','A. Rane','System AI','P. Joshi']);
+      const action = pick(['Blocked Transaction','Froze Account','Approved Transaction','Escalated Case','Updated Security Policy','Reviewed Alert','Retrained Model','Exported Report']);
+      const target = 'TXN'+rand(100000,109999);
+      return `<tr><td style="color:var(--ink-soft); font-size:11px;">${fmtTime(new Date(Date.now()-rand(0,50000000)))}</td><td>${actor}</td><td>${action}</td><td class="mono">${target}</td><td><span class="risk-pill risk-safe">Success</span></td></tr>`;
+    }).join('')}</tbody></table>
+    </div>
+  </div>`;
+
+/* ---------- DEPLOYMENT STATUS ---------- */
+pages.deployment = () => `
+  <div class="page-head"><div><div class="eyebrow">Infrastructure</div><h2>Deployment Status</h2><p>Production service health across the platform</p></div></div>
+  <div class="grid-4">
+    ${[['docker','Docker','8 containers running'],['fastapi','FastAPI','3 instances · 12ms p50'],['db','MongoDB','Replica set healthy'],['db','PostgreSQL','Primary + 2 replicas'],['cloud','AWS','us & ap-south-1 active'],['network','Kafka','6 brokers · 0 lag'],['engine','AI Services','5 models serving'],['network','Redis','Cache hit 98.2%']].map(([icn,name,sub])=>`
+    <div class="card svc-card"><div class="svc-ic">${ic(icn)}</div><div style="flex:1;"><b style="font-size:13px; display:block;">${name}</b><span style="font-size:11px; color:var(--ink-soft);">${sub}</span></div><div style="display:flex; align-items:center; gap:6px;"><span class="status-dot"></span><span style="font-size:11px; font-weight:700; color:var(--safe);">Healthy</span></div></div>`).join('')}
+  </div>
+  <div class="card" style="margin-top:16px;"><h3>System Uptime (30 days)</h3>
+    <div style="font-size:30px; font-weight:800; font-family:var(--font-display); color:var(--safe);">99.982%</div>
+    <div class="pbar" style="margin-top:10px;"><div style="width:99.9%; background:var(--safe);"></div></div>
+  </div>`;
+
+/* ---------- ARCHITECTURE ---------- */
+pages.architecture = () => `
+  <div class="page-head"><div><div class="eyebrow">Blueprint</div><h2>System Architecture</h2><p>End-to-end data flow from customer transaction to model retraining</p></div></div>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Processing Pipeline</h3><div class="card-sub">Real-time inference path</div>
+      <div class="arch-flow" style="margin-top:16px;">
+        ${['Customer','Internet Banking','Transaction Server','Cybersecurity Telemetry','Data Collection Layer','Feature Engineering','AI Correlation Engine','Risk Scoring','Fraud Detection','Alert Manager','Security Dashboard','Security Analyst','Feedback Loop','Model Retraining'].map((s,i,arr)=>`
+        <div class="arch-step">${s}</div>${i<arr.length-1?'<div class="arch-arrow">↓</div>':''}`).join('')}
+      </div>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:16px;"><h3>Technology Stack</h3>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:8px;">
+          <div><div class="eyebrow" style="margin-bottom:6px;">Frontend</div><span class="tag" style="margin:2px;">React.js</span><span class="tag" style="margin:2px;">Tailwind CSS</span></div>
+          <div><div class="eyebrow" style="margin-bottom:6px;">Backend</div><span class="tag" style="margin:2px;">Python</span><span class="tag" style="margin:2px;">FastAPI</span></div>
+          <div><div class="eyebrow" style="margin-bottom:6px;">Machine Learning</div><span class="tag" style="margin:2px;">TensorFlow</span><span class="tag" style="margin:2px;">Scikit-Learn</span><span class="tag" style="margin:2px;">XGBoost</span><span class="tag" style="margin:2px;">Isolation Forest</span><span class="tag" style="margin:2px;">LSTM</span><span class="tag" style="margin:2px;">GNN</span></div>
+          <div><div class="eyebrow" style="margin-bottom:6px;">Database</div><span class="tag" style="margin:2px;">MongoDB</span><span class="tag" style="margin:2px;">PostgreSQL</span></div>
+          <div><div class="eyebrow" style="margin-bottom:6px;">Cloud</div><span class="tag" style="margin:2px;">AWS</span><span class="tag" style="margin:2px;">Docker</span><span class="tag" style="margin:2px;">Kafka</span></div>
+          <div><div class="eyebrow" style="margin-bottom:6px;">Ops</div><span class="tag" style="margin:2px;">GitHub</span><span class="tag" style="margin:2px;">Power BI</span></div>
+        </div>
+      </div>
+      <div class="card"><h3>Entity Relationship Graph</h3><div class="card-sub">Customer → account → device → merchant network</div>
+        <div id="gnnFull">${buildGraphSvg(320)}</div>
+      </div>
+    </div>
+  </div>`;
+
+/* ---------- GNN SVG BUILDER ---------- */
+function buildGraphSvg(h){
+  const w = 520;
+  const nodes = [
+    {x:60,y:h/2,r:16,c:'#005BAC',l:'Customer'},
+    {x:150,y:h*0.28,r:12,c:'#3D8BD9',l:'Acc A'},
+    {x:150,y:h*0.72,r:12,c:'#3D8BD9',l:'Acc B'},
+    {x:260,y:h*0.15,r:10,c:'#FDB913',l:'Device 1'},
+    {x:260,y:h*0.42,r:10,c:'#FDB913',l:'Device 2'},
+    {x:260,y:h*0.62,r:10,c:'#FDB913',l:'IP X'},
+    {x:260,y:h*0.86,r:10,c:'#FDB913',l:'IP Y'},
+    {x:380,y:h*0.3,r:11,c:'#1CA94C',l:'Merchant 1'},
+    {x:380,y:h*0.55,r:11,c:'#F5820A',l:'Merchant 2'},
+    {x:470,y:h*0.72,r:13,c:'#E63946',l:'Fraud Ring'},
+  ];
+  const edges = [[0,1],[0,2],[1,3],[1,4],[2,5],[2,6],[4,7],[5,8],[6,9],[8,9]];
+  let svg = `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}">`;
+  edges.forEach(([a,b])=>{ svg += `<line x1="${nodes[a].x}" y1="${nodes[a].y}" x2="${nodes[b].x}" y2="${nodes[b].y}" stroke="#C6D4E5" stroke-width="1.5"/>`; });
+  nodes.forEach(n=>{ svg += `<circle cx="${n.x}" cy="${n.y}" r="${n.r}" fill="${n.c}" opacity="0.88"/><text x="${n.x}" y="${n.y+n.r+13}" font-size="9.5" text-anchor="middle" fill="#4A5C74" font-family="Inter">${n.l}</text>`; });
+  svg += '</svg>';
+  return svg;
+}
+
+/* ============================================================
+   MODAL — TRANSACTION DETAIL
+=============================================================*/
+function openTx(id){
+  const t = TRANSACTIONS.find(x=>x.id===id); if(!t) return;
+  const body = document.getElementById('txModalBody');
+  body.innerHTML = `
+    <div style="display:flex; align-items:center; justify-content:between; gap:10px; margin-bottom:16px;">
+      <div><b style="font-size:16px;">${t.name}</b><div style="font-size:11.5px; color:var(--ink-soft);">${t.id} · ${t.customer}</div></div>
+      <div style="margin-left:auto;">${riskPillHtml(t.band,t.score)}</div>
+    </div>
+    <div class="detail-grid">
+      <div class="detail-item"><div class="k">Account Number</div><div class="v mono">${t.account}</div></div>
+      <div class="detail-item"><div class="k">Transaction Amount</div><div class="v">${fmtINR(t.amount)}</div></div>
+      <div class="detail-item"><div class="k">Merchant</div><div class="v">${t.merchant}</div></div>
+      <div class="detail-item"><div class="k">Transaction Type</div><div class="v">${t.type}</div></div>
+      <div class="detail-item"><div class="k">Timestamp</div><div class="v">${fmtTime(t.time)}</div></div>
+      <div class="detail-item"><div class="k">Geo Location</div><div class="v">${t.location}${t.vpn?' (VPN suspected)':''}</div></div>
+      <div class="detail-item"><div class="k">IP Address</div><div class="v mono">${t.ip}</div></div>
+      <div class="detail-item"><div class="k">Device</div><div class="v">${t.device}</div></div>
+      <div class="detail-item"><div class="k">Browser</div><div class="v">${t.browser}</div></div>
+      <div class="detail-item"><div class="k">Operating System</div><div class="v">${t.os}</div></div>
+      <div class="detail-item"><div class="k">VPN Detection</div><div class="v">${t.vpn?'⚠ Detected':'Not Detected'}</div></div>
+      <div class="detail-item"><div class="k">Authentication Method</div><div class="v">${t.auth}</div></div>
+    </div>
+    <h3 style="font-size:13.5px; margin-bottom:10px;">AI Prediction &amp; Explainable Reasons</h3>
+    ${t.reasons.length? t.reasons.map(r=>`<div class="reason-row"><div class="rname">${r.name}</div><div class="reason-bar"><div style="width:${r.pct}%"></div></div><div class="reason-pct">${r.pct}%</div></div>`).join('') : '<p style="font-size:12.5px; color:var(--ink-soft);">No risk signals detected — transaction consistent with established customer baseline.</p>'}
+    <div style="display:flex; gap:8px; margin-top:20px; flex-wrap:wrap;">
+      <button class="btn" style="border-color:var(--safe); color:var(--safe);">✓ Approve</button>
+      <button class="btn btn-red">⛔ Block Transaction</button>
+      <button class="btn">🧊 Freeze Account</button>
+      <button class="btn">✉ Notify Customer</button>
+      <button class="btn btn-blue">⤴ Escalate Case</button>
+    </div>`;
+  document.getElementById('txModal').classList.add('show');
+}
+function closeModal(){document.getElementById('txModal').classList.remove('show');}
+document.getElementById('txModal').addEventListener('click',e=>{ if(e.target.id==='txModal') closeModal(); });
+
+/* ============================================================
+   NAVIGATION
+=============================================================*/
+function goPage(page){
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active', n.dataset.page===page));
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  let target = document.getElementById('page-'+page);
+  if(!target){
+    target = document.createElement('div');
+    target.className='page';
+    target.id='page-'+page;
+    document.getElementById('pages').appendChild(target);
+  }
+  target.innerHTML = pages[page] ? pages[page]() : '<div class="card">Page under construction.</div>';
+  target.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  setTimeout(()=>{
+    if(page==='dashboard') mountDashboardCharts();
+    if(page==='live'){ renderLiveTable(); }
+    if(page==='txanalysis') mountTxAnalysisCharts();
+    if(page==='telemetry') mountTelemetryCharts();
+    if(page==='alerts') renderAlerts();
+    if(page==='investigation') mountInvestigationCharts();
+    if(page==='reports') mountReportsCharts();
+    if(page==='modelmon') mountModelCharts();
+  },30);
+  if(window.innerWidth<=760) document.getElementById('sidebar').classList.remove('open');
+}
+
+/* ============================================================
+   LOGIN LOGIC
+=============================================================*/
+document.querySelectorAll('.role-opt').forEach(el=>{
+  el.addEventListener('click',()=>{
+    document.querySelectorAll('.role-opt').forEach(x=>x.classList.remove('active'));
+    el.classList.add('active');
+  });
+});
+function doLogin(){
+  const role = document.querySelector('.role-opt.active').dataset.role;
+  const id = document.getElementById('empId').value || 'BOM-SEC-4471';
+  document.getElementById('topRole').textContent = role;
+  document.getElementById('topId').textContent = id;
+  document.getElementById('login-screen').style.opacity='0';
+  document.getElementById('login-screen').style.transition='opacity .4s ease';
+  setTimeout(()=>{
+    document.getElementById('login-screen').style.display='none';
+    document.getElementById('app').classList.add('show');
+    goPage('dashboard');
+    startLiveTicker();
+  },380);
+}
+
+/* dark mode */
+document.getElementById('darkToggle').addEventListener('click',()=>{
+  document.documentElement.classList.toggle('dark');
+});
+
+/* login background network canvas */
+(function(){
+  const canvas = document.getElementById('netCanvas');
+  const ctx = canvas.getContext('2d');
+  function resize(){ canvas.width=window.innerWidth; canvas.height=window.innerHeight; }
+  resize(); window.addEventListener('resize',resize);
+  const pts = Array.from({length:60},()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3}));
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pts.forEach(p=>{
+      p.x+=p.vx; p.y+=p.vy;
+      if(p.x<0||p.x>canvas.width)p.vx*=-1;
+      if(p.y<0||p.y>canvas.height)p.vy*=-1;
+    });
+    for(let i=0;i<pts.length;i++){
+      for(let j=i+1;j<pts.length;j++){
+        const dx=pts[i].x-pts[j].x, dy=pts[i].y-pts[j].y, d=Math.sqrt(dx*dx+dy*dy);
+        if(d<140){
+          ctx.strokeStyle=`rgba(61,139,217,${(1-d/140)*0.25})`;
+          ctx.lineWidth=1;
+          ctx.beginPath(); ctx.moveTo(pts[i].x,pts[i].y); ctx.lineTo(pts[j].x,pts[j].y); ctx.stroke();
+        }
+      }
+      ctx.fillStyle='rgba(253,185,19,0.5)';
+      ctx.beginPath(); ctx.arc(pts[i].x,pts[i].y,1.6,0,7); ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
+</body>
+</html>
